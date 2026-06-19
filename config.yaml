@@ -1,0 +1,165 @@
+# ============================================================
+# Media Scraper — 全自动采集配置 v3.1
+# 新海诚 + 诺兰 + 治愈纯音乐
+# ============================================================
+
+global:
+  output_base: "D:/media-scraper"
+  max_per_source: 3
+  max_duration_seconds: 600
+  video_clip_seconds: 120
+  retry_count: 3
+  proxy: "http://127.0.0.1:7890"
+  proxy_enabled: false
+
+# ============================================================
+# 🎵 音乐 — 双线采集
+# ============================================================
+music:
+  enabled: true
+  output_dir: "music"
+  format: "bestaudio[ext=m4a]/bestaudio/best"
+  postprocess:
+    - key: FFmpegExtractAudio
+      preferredcodec: mp3
+      preferredquality: 192
+  sources:
+    # ======== 新海诚 OST ========
+    - name: "新海诚-你的名字OST"
+      url: "bilisearch3:你的名字 OST RADWIMPS 纯音乐 钢琴"
+      type: bilibili_search
+
+    - name: "新海诚-天气之子OST"
+      url: "bilisearch3:天气之子 OST RADWIMPS 純音乐"
+      type: bilibili_search
+
+    - name: "新海诚-秒速五厘米OST"
+      url: "bilisearch3:秒速五厘米 OST One More Time 钢琴 纯音乐"
+      type: bilibili_search
+
+    - name: "新海诚-言叶之庭OST"
+      url: "bilisearch2:言叶之庭 OST 秦基博 Rain 纯音乐"
+      type: bilibili_search
+
+    - name: "新海诚-铃芽之旅OST"
+      url: "bilisearch3:铃芽之旅 OST すずめ 纯音乐 RADWIMPS"
+      type: bilibili_search
+
+    # ======== 治愈系纯音乐 (近几年) ========
+    - name: "治愈-钢琴独奏"
+      url: "bilisearch3:治愈纯音乐 钢琴 放松 学习 2024"
+      type: bilibili_search
+
+    - name: "治愈-轻音乐合集"
+      url: "bilisearch3:轻音乐 纯音乐 治愈 睡眠 冥想 2024"
+      type: bilibili_search
+
+    - name: "治愈-吉他指弹"
+      url: "bilisearch2:吉他 指弹 治愈 纯音乐 温暖"
+      type: bilibili_search
+
+    - name: "治愈-氛围电子"
+      url: "bilisearch2:ambient 氛围音乐 纯音乐 治愈 放松"
+      type: bilibili_search
+
+    - name: "治愈-自然白噪音"
+      url: "bilisearch2:自然白噪音 雨声 海浪 纯音乐 助眠"
+      type: bilibili_search
+
+    - name: "治愈-大提琴独奏"
+      url: "bilisearch2:大提琴 独奏 治愈 纯音乐 温暖"
+      type: bilibili_search
+
+# ============================================================
+# 🎬 视频 — 三线采集: 新海诚 + 诺兰
+# ============================================================
+video:
+  enabled: true
+  output_dir: "video"
+  format: "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]/best"
+  clip_mode: false
+  sources:
+    # ======== 新海诚动漫 ========
+    - name: "新海诚-你的名字"
+      url: "bilisearch3:你的名字 AMV MAD 高燃 剪辑 4K"
+      type: bilibili_search
+
+    - name: "新海诚-天气之子"
+      url: "bilisearch3:天气之子 AMV MAD 高燃 剪辑"
+      type: bilibili_search
+
+    - name: "新海诚-秒速五厘米"
+      url: "bilisearch2:秒速五厘米 AMV MAD 剪辑 樱花"
+      type: bilibili_search
+
+    - name: "新海诚-言叶之庭"
+      url: "bilisearch2:言叶之庭 AMV MAD 剪辑 雨"
+      type: bilibili_search
+
+    - name: "新海诚-铃芽之旅"
+      url: "bilisearch3:铃芽之旅 AMV MAD 高燃 剪辑"
+      type: bilibili_search
+
+    - name: "新海诚-混剪合集"
+      url: "bilisearch3:新海诚 混剪 AMV 全部作品 合集"
+      type: bilibili_search
+
+    # ======== 诺兰电影片段 ========
+    - name: "诺兰-盗梦空间"
+      url: "bilisearch3:盗梦空间 Inception 诺兰 名场面 4K 剪辑"
+      type: bilibili_search
+
+    - name: "诺兰-星际穿越"
+      url: "bilisearch3:星际穿越 Interstellar 诺兰 名场面 4K 汉斯季默"
+      type: bilibili_search
+
+    - name: "诺兰-黑暗骑士"
+      url: "bilisearch3:黑暗骑士 蝙蝠侠 诺兰 小丑 名场面 剪辑"
+      type: bilibili_search
+
+    - name: "诺兰-敦刻尔克"
+      url: "bilisearch2:敦刻尔克 Dunkirk 诺兰 名场面 剪辑"
+      type: bilibili_search
+
+    - name: "诺兰-信条"
+      url: "bilisearch2:信条 Tenet 诺兰 名场面 剪辑 4K"
+      type: bilibili_search
+
+    - name: "诺兰-致命魔术"
+      url: "bilisearch2:致命魔术 The Prestige 诺兰 名场面 剪辑"
+      type: bilibili_search
+
+    - name: "诺兰-记忆碎片"
+      url: "bilisearch2:记忆碎片 Memento 诺兰 剪辑 解析"
+      type: bilibili_search
+
+    - name: "诺兰-奥本海默"
+      url: "bilisearch3:奥本海默 Oppenheimer 诺兰 名场面 4K 剪辑"
+      type: bilibili_search
+
+    - name: "诺兰-混剪合集"
+      url: "bilisearch3:诺兰 混剪 电影 合集 高燃 名场面"
+      type: bilibili_search
+
+    # ======== 诺兰电影 OST / Hans Zimmer ========
+    - name: "诺兰-汉斯季默OST"
+      url: "bilisearch3:汉斯季默 Hans Zimmer 诺兰 电影原声 配乐 合集"
+      type: bilibili_search
+
+# ============================================================
+# 🖼️ 图片 (暂不启用)
+# ============================================================
+image:
+  enabled: false
+  output_dir: "image"
+  sources: []
+
+# ============================================================
+# ⏰ 调度
+# ============================================================
+schedule:
+  daily_time: "09:00"
+  timezone: "Asia/Shanghai"
+  max_runtime_minutes: 120
+  dedup: true
+  dedup_db: "download_history.json"

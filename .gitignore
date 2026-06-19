@@ -1,5 +1,8 @@
+node_modules/
 __pycache__/
 *.pyc
-logs/
-config.yaml
-
+.DS_Store
+venv/
+.env
+.smart-env/
+*.db
